@@ -1,0 +1,43 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Student</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+    {% include 'flower_background.html' %}
+    <div class="container">
+        <h1>Student Management System</h1>
+        <h2>Update Student Details</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <p>
+                <label>Student Name:</label><br>
+                <input type="text" name="name" value="{{ student.name }}" required>
+            </p>
+
+            <p>
+                <label>Roll Number:</label><br>
+                <input type="text" name="roll_no" value="{{ student.roll_no }}" required>
+            </p>
+
+            <p>
+                <label>Email:</label><br>
+                <input type="email" name="email" value="{{ student.email }}" required>
+            </p>
+
+            <p>
+                <label>Age:</label><br>
+                <input type="number" name="age" value="{{ student.age }}" required>
+            </p>
+
+            <button type="submit">Update Student</button>
+            <a href="{% url 'read' %}">Back to Home</a>
+        </form>
+    </div>
+</body>
+</html>
